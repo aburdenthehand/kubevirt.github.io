@@ -276,7 +276,7 @@ devices:
 [cloudInitNoCloud](http://kubevirt.io/api-reference/master/definitions.html#_v1_cloudinitnocloudsource)
 injects scripts and configuration into a virtual machine operating system.
 There are three different parameters that can be used to provide the
-cloud-init coniguration: `secretRef`, `userData` or `userDataBase64`.
+cloud-init configuration: `secretRef`, `userData` or `userDataBase64`.
 
 See the user-guide for examples of how to use [.spec.volumes.cloudInitNoCloud](https://kubevirt.io/user-guide/virtual_machines/startup_scripts/#cloud-init-examples).
 

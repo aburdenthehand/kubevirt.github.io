@@ -499,7 +499,7 @@ Now let's explain every one of these lines:
 3. Nat all the udp traffic that came from the virtual machine
 
 This solution uses a container I created that has two processes inside, one for the egress traffic of the virtual machine and one for the ingress traffic.
-For the egress traffic I used a program writen in golang, and for the ingress traffic I used haproxy.
+For the egress traffic I used a program written in golang, and for the ingress traffic I used haproxy.
 
 The nat-proxy used a system call to get the original destination address and port that it's being redirected to us from the iptables rules I created.
 
@@ -629,7 +629,7 @@ Cons:
 - The traffic is passed to user space
 - Only support ingress TCP connection
 
-## Iptables with a trasperent-proxy process
+## Iptables with a transparent-proxy process
 
 This is the last solution I used in my research, it use a kernel module named TPROXY The [official documentation](https://www.kernel.org/doc/Documentation/networking/tproxy.txt) from the linux kernel documentation.
 
@@ -847,7 +847,7 @@ spec:
               servicePort: 9080
 ```
 
-When the tproxy container starts it runs an entry point script for iptables configuration but this time the proxy redirect came in the mangle table and not in the nat table that because TPROXY module avilable only in the mangle table.
+When the tproxy container starts it runs an entry point script for iptables configuration but this time the proxy redirect came in the mangle table and not in the nat table that because TPROXY module available only in the mangle table.
 
 ```
 TPROXY
@@ -902,7 +902,7 @@ For this solution we also need to load the bridge kernel module
 modprobe bridge
 ```
 
-And create some ebtables rules so egress and ingress traffict from the virtial machine will exit the l2 rules and pass to the l3 rules:
+And create some ebtables rules so egress and ingress traffic from the virtual machine will exit the l2 rules and pass to the l3 rules:
 
 ```sh
   ebtables -t broute -F # Flush the table
@@ -924,7 +924,7 @@ echo 0 > /proc/sys/net/ipv4/conf/vnet0/rp_filter
 
 After this configuration the container start the semi-tproxy process for egress traffic and the haproxy process for the ingress traffic.
 
-The semi-tproxy program is a golag program,binding a listener socket with the IP_TRANSPARENT socket option
+The semi-tproxy program is a golang program,binding a listener socket with the IP_TRANSPARENT socket option
 Preparing a socket to receive connections with TProxy is really no different than what is normally done when setting up a socket to listen for connections. The only difference in the process is before the socket is bound, the IP_TRANSPARENT socket option.
 
 ```go
@@ -1001,7 +1001,7 @@ Ingress data flow in this solution:
 Pros:
 
 - other process can change the nat table (this solution works on the mangle table)
-- better preformance comparing to nat-proxy
+- better performance comparing to nat-proxy
 - Works with any sidecar solution
 
 Cons:
@@ -1011,6 +1011,6 @@ Cons:
 - The traffic is passed to user space
 - Only support ingress TCP connection
 
-# Research Conclustion
+# Research Conclusion
 
 KubeVirt shows it is possible to run virtual machines inside a kubernetes cluster, and this post shows that the virtual machine can also get the benefit of it.

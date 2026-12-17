@@ -70,7 +70,7 @@ This allows us to get notified when a new build is started and the resulting sta
 
 ### Kubernetes 'Cloud'
 
-In addition, Kubernets `Cloud` was configured pointing to the same console access and using the `kubevirt` namespace:
+In addition, Kubernetes `Cloud` was configured pointing to the same console access and using the `kubevirt` namespace:
 
 ![OpenShift Cloud definition and URL and tunnel settings](/assets/2019-11-22-jenkins-ci-server-upgrade-and-jobs-for-kubevirt/2019-11-11-09-51-19.png)
 

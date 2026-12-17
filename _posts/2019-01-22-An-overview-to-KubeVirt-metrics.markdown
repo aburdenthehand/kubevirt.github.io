@@ -15,7 +15,7 @@ tags: [metrics, prometheus, grafana]
 In this blog post, we will explore the current state of integration between KubeVirt and Prometheus. For that, we'll be using the following bits and pieces:
 
 - [minikube](https://github.com/kubernetes/minikube), as local Kubernetes deployment.
-- [kube-prometheus bundle](https://github.com/coreos/prometheus-operator/tree/master/contrib/kube-prometheus), to quickly and easily deploy the whole monitoring stack, Promtheus, Grafana, ...
+- [kube-prometheus bundle](https://github.com/coreos/prometheus-operator/tree/master/contrib/kube-prometheus), to quickly and easily deploy the whole monitoring stack, Prometheus, Grafana, ...
 - [KubeVirt](https://kubevirt.io)
 
 ## Starting Kubernetes up
@@ -101,7 +101,7 @@ In this blog post, we will explore the current state of integration between Kube
 - Deploy KubeVirt using the [official documentation](https://kubevirt.io/user-guide).  This blog post uses version _0.11.0_.
 - Metrics:
   - If you've installed KubeVirt before, there's a service that might be unfamiliar to you, _service/kubevirt-prometheus-metrics_, this service uses a selector set to match the label _prometheus.kubevirt.io: ""_ which is included on all the main KubeVirt components, like the _virt-api_, _virt-controllers_ and _virt-handler_.
-  - The _kubevirt-prometheus-metrics_ also exposes the _metrics_ port set to _443_ so Promtheus can scrape the metrics for all the components through it.
+  - The _kubevirt-prometheus-metrics_ also exposes the _metrics_ port set to _443_ so Prometheus can scrape the metrics for all the components through it.
 - Let's have a first look to the metrics that are exported:
 
   ```
@@ -151,7 +151,7 @@ In this blog post, we will explore the current state of integration between Kube
 
 - At this point we're ready to fire up PromUI and start querying, accessing to it at http://localhost:9090, here are some examples:
 
-  1. Let's query for the _rest_client_requests_total_ filterying by service name _kubevirt-prometheus-metrics_:
+  1. Let's query for the _rest_client_requests_total_ filtering by service name _kubevirt-prometheus-metrics_:
 
      ![total_requests_text](../assets/2018-12-24-An-overview-to-KubeVirt-metrics/promui_1.png)
 
@@ -159,7 +159,7 @@ In this blog post, we will explore the current state of integration between Kube
 
      ![total_requests_graph](../assets/2018-12-24-An-overview-to-KubeVirt-metrics/promui_2.png)
 
-On both images, there is one status code, that I feel it's worth a special mention, as it might be confusing, it's _\<error>_. This is not actual HTTP code, obvsiously, but rather a real error logged out by the component in question, in this case it was the pod _virt-handler-2pxcb_. What does it mean? To keep the variaty of metrics under control, any error string logged out during a request is translated by the string we see in the images, _\<error>_, and it's meant for us to notice that there might be issues that need our attention. Checking the pod for errors in the logs we can find the following ones:
+On both images, there is one status code, that I feel it's worth a special mention, as it might be confusing, it's _\<error>_. This is not actual HTTP code, obviously, but rather a real error logged out by the component in question, in this case it was the pod _virt-handler-2pxcb_. What does it mean? To keep the variety of metrics under control, any error string logged out during a request is translated by the string we see in the images, _\<error>_, and it's meant for us to notice that there might be issues that need our attention. Checking the pod for errors in the logs we can find the following ones:
 
 ```
 $ kubectl logs virt-handler-2pxcb -n kube-system | grep -i error
@@ -167,13 +167,13 @@ $ kubectl logs virt-handler-2pxcb -n kube-system | grep -i error
 {"component":"virt-handler","level":"error","msg":"kubevirt.io/kubevirt/pkg/virt-handler/vm.go:441: Failed to list *v1.VirtualMachineInstance: Get https://10.96.0.1:443/apis/kubevirt.io/v1alpha2/virtualmachineinstances?labelSelector=kubevirt.io%2FmigrationTargetNodeName+in+%28minikube%29\u0026limit=500\u0026resourceVersion=0: dial tcp 10.96.0.1:443: i/o timeout","pos":"reflector.go:205","timestamp":"2018-12-21T09:46:27.921168Z"}
 ```
 
-Looking back at the first image, we can see the information there, matches what the logs say, exactly two ocurrances with method _GET_. So far, in this case, it's nothing to worry about as it seems to be a temporary issue, but if the count grows, it's likely there are serious issues that need fixing.
+Looking back at the first image, we can see the information there, matches what the logs say, exactly two occurrences with method _GET_. So far, in this case, it's nothing to worry about as it seems to be a temporary issue, but if the count grows, it's likely there are serious issues that need fixing.
 
 With that in mind, it's not hard to create a dashboard in Grafana that would give us a glimpse of how KubeVirt is doing.
 
 ![grafana](../assets/2018-12-24-An-overview-to-KubeVirt-metrics/grafana_1.png)
 
-The three rectangles on the top, are _singlestat_, in Grafana's own terms, and those are first applying _rate()_ by 5 minutes samples, then applying _[count()](https://prometheus.io/docs/prometheus/latest/querying/operators/)_ to aggragate the results in a single value. So the query is:
+The three rectangles on the top, are _singlestat_, in Grafana's own terms, and those are first applying _rate()_ by 5 minutes samples, then applying _[count()](https://prometheus.io/docs/prometheus/latest/querying/operators/)_ to aggregate the results in a single value. So the query is:
 
 - _count(rate(rest_client_requests_total{service="kubevirt-prometheus-metrics",code="XXX"} [5m]))_
 

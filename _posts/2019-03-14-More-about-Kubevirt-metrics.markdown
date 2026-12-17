@@ -141,7 +141,7 @@ and there are many options to actually set up the monitoring stack. Here we pres
 
 ### prometheus targets
 
-An underused feature of the Prometheus server is the _target configuration_. The Prometehus server exposes data about the targets it is
+An underused feature of the Prometheus server is the _target configuration_. The Prometheus server exposes data about the targets it is
 looking for, so we can easily asses if the Prometheus server knows that it must scrape the `kubevirt` endpoints for metrics.
 We can see this both in the Prometheus UI:
 

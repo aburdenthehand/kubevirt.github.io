@@ -27,7 +27,7 @@ We are currently driven by
 
 Within the last weeks we achieved to:
 
-- Drop of HAProxy and redeisng of console access (@davidvossel)
+- Drop of HAProxy and redesign of console access (@davidvossel)
   (<https://github.com/kubevirt/kubevirt/pull/618>)
 
 - Dockerized builds to make sure the build env matches the runtime env

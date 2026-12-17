@@ -146,7 +146,7 @@ Deploy a node-maintenance-operator CR: As seen from above NMO is deployed from H
 - If a `NodeMaintenance` CR is created: Marks the node as `unschedulable`, cordons it and evicts all the pods from that node
 - If a `NodeMaintenance` CR is deleted: Marks the node as `schedulable`, uncordons it, removes pod from maintenance.
 
-To install the NMO, please follow upsream instructions at [NMO](https://github.com/kubevirt/node-maintenance-operator)
+To install the NMO, please follow upstream instructions at [NMO](https://github.com/kubevirt/node-maintenance-operator)
 
 Either use HCO to create NMO Operator or deploy NMO operator as shown below
 

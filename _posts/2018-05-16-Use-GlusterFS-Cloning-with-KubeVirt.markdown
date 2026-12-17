@@ -122,7 +122,7 @@ Once deployed, you can now provision pvcs from a base origin
 
 ### Cloning single pvcs
 
-For instance, provided you have an existing pvc named _cirros_ containing this base operating system, and that this PVC contains an annotion of the following
+For instance, provided you have an existing pvc named _cirros_ containing this base operating system, and that this PVC contains an annotation of the following
 
 ```
 (...)

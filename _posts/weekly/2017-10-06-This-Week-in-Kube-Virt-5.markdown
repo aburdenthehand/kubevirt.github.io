@@ -1,7 +1,7 @@
 ---
 layout: post
 author: fabiand
-description: This is the fith weekly update from the KubeVirt team.
+description: This is the fifth weekly update from the KubeVirt team.
 navbar_active: Blogs
 pub-date: October 06
 pub-year: 2017
@@ -10,7 +10,7 @@ comments: true
 tags: [release notes, changelog]
 ---
 
-This is the fith weekly update from the KubeVirt team.
+This is the fifth weekly update from the KubeVirt team.
 
 We are currently driven by
 

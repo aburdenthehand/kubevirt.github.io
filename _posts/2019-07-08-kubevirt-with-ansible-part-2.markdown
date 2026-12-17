@@ -164,7 +164,7 @@ match 'all'
   hosts (0):
 ```
 
-Right, we don't have any VMs running. Let's go back to [part 1][blog part 1], create `vm1`, make sure it's runing
+Right, we don't have any VMs running. Let's go back to [part 1][blog part 1], create `vm1`, make sure it's running
 and then try again:
 
 ```bash

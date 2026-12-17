@@ -27,7 +27,7 @@ The event will take place online during two half-days:
 
 ## Register
 
-[KubeVirt Summit](/summit/) is hosted on Community.CNCF.io. Because of how that platform works, you need to register for each of the two days of the summit independantly:
+[KubeVirt Summit](/summit/) is hosted on Community.CNCF.io. Because of how that platform works, you need to register for each of the two days of the summit independently:
 
 - [Register for Day 1](https://community.cncf.io/events/details/cncf-kubevirt-community-presents-kubevirt-summit-2022-day-1/)
 - [Register for Day 2](https://community.cncf.io/events/details/cncf-kubevirt-community-presents-kubevirt-summit-2022-day-2/)

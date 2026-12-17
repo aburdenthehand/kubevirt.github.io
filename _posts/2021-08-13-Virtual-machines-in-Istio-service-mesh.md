@@ -107,7 +107,7 @@ Istio supports [two ways of injecting](https://istio.io/latest/docs/setup/additi
 kubectl label namespace default istio-injection=enabled
 ```
 
-#### Network attachment definiton
+#### Network attachment definition
 
 When Multus is installed in k8s cluster, a `NetworkAttachmentDefinition` called `istio-cni` **must** be created in **each** namespace where Istio sidecar containers are to be used:
 
@@ -357,7 +357,7 @@ Navigate to Inbound Metrics tab to see metrics charts of inbound traffic.
   </figure>
 </div>
 
-In Request volume chart we can see that number of requests stabilizes at around `1 ops`, which matches our loop sending one reqest per second. Request throughput chart reveals that the requests consume around `4 kbit/s` of bandwidth.
+In Request volume chart we can see that number of requests stabilizes at around `1 ops`, which matches our loop sending one request per second. Request throughput chart reveals that the requests consume around `4 kbit/s` of bandwidth.
 Remaining two charts provide information about Request duration and size.
 
 The same metrics are collected for outbound traffic as well, which can be seen in Outbound Metrics tab.

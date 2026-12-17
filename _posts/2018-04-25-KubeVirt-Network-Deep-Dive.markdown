@@ -68,7 +68,7 @@ Start and enable Docker
 
 ### Additional prerequisites
 
-In this section we continue with the required prerequistes. This is also described in the [install kubeadm](https://kubernetes.io/docs/setup/independent/install-kubeadm/#installing-kubeadm-kubelet-and-kubectl) kubernetes documentation.
+In this section we continue with the required prerequisites. This is also described in the [install kubeadm](https://kubernetes.io/docs/setup/independent/install-kubeadm/#installing-kubeadm-kubelet-and-kubectl) kubernetes documentation.
 
     systemctl enable kubelet
 
@@ -395,7 +395,7 @@ This DHCP server only provides a single address to a client in this case the vir
 
 # Networking in detail
 
-Now that we have a clearier picture of kubevirt networking we will continue with details regarding kubernetes objects, host, pod and virtual machine networking components. Then we will finish up with two scenarios: virtual machine to virtual machine communication and ingress to virtual machine.
+Now that we have a clearer picture of kubevirt networking we will continue with details regarding kubernetes objects, host, pod and virtual machine networking components. Then we will finish up with two scenarios: virtual machine to virtual machine communication and ingress to virtual machine.
 
 ## Kubernetes-level
 
@@ -585,7 +585,7 @@ Just quickly wanted to cat the `/etc/resolv.conf` file to show that DNS is confi
 
 ## VM to VM communication
 
-The virtual machines are on differnet hosts. This was done purposely to show that connectivity between virtual machine and hosts. Here we finally get to use Skydive. The real-time topology below along with arrows annotate the flow of packets between the host, pod and virtual machine network devices.
+The virtual machines are on different hosts. This was done purposely to show that connectivity between virtual machine and hosts. Here we finally get to use Skydive. The real-time topology below along with arrows annotate the flow of packets between the host, pod and virtual machine network devices.
 
 <div class="my-gallery" itemscope itemtype="http://schema.org/ImageGallery">
     <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">

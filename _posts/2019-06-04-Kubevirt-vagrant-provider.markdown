@@ -63,7 +63,7 @@ Values used in above sample box:
 - kubevirt port - Port on where KubeVirt is listening
 - token - User token used to authenticate any request
 
-There are number of options we can customize for specific a virtal machine:
+There are number of options we can customize for specific a virtual machine:
 
 - cpus - Number of cpus used by a virtual machine
 - memory - Amount of memory by a virtual machine
@@ -114,7 +114,7 @@ Now, once we defined a virtual machine we can see how to use the provider to man
 vagrant up
 ```
 
-The above command starts a virtual machines and performs any additonal operations defined in the Vagrantfile like provisioning, folder synchronization setup. For more information check [here](https://www.vagrantup.com/docs/cli/up.html)
+The above command starts a virtual machines and performs any additional operations defined in the Vagrantfile like provisioning, folder synchronization setup. For more information check [here](https://www.vagrantup.com/docs/cli/up.html)
 
 ```
 vagrant halt

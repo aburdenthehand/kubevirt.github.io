@@ -524,7 +524,7 @@ rtt min/avg/max/mdev = 0.970/1.275/1.850/0.350 ms
 ```
 
 We will now provision a `MultiNetworkPolicy` applying to all the VMs defined
-above. To do this mapping correcly, the policy has to:
+above. To do this mapping correctly, the policy has to:
 - Be in the same namespace as the VM.
 - Set `k8s.v1.cni.cncf.io/policy-for` annotation matching the secondary 
   network used by the VM.

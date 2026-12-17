@@ -7,7 +7,7 @@ pub-date: July 23
 pub-year: 2018
 category: news
 comments: true
-tags: [hilights, release notes, review, hugepages]
+tags: [highlights, release notes, review, hugepages]
 ---
 
 # Introduction

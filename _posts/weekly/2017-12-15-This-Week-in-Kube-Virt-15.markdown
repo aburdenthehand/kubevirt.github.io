@@ -29,7 +29,7 @@ This week we achieved to:
 
 On another side we were also successful in:
 
-- Initiating a Kubernetes WG Virtualization mainlinglist:
+- Initiating a Kubernetes WG Virtualization mailing list:
   <https://groups.google.com/forum/#!forum/kubernetes-wg-virtualization>
 
 - Triggering a \#virtualization slack channel in the Kubernetes org

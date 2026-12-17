@@ -67,7 +67,7 @@ That folder contains three scripts: `build`, `test_lab` and `tests`, which do se
 - prepare the scripts to be executed via [mdsh](https://github.com/bashup/mdsh) which extracts markdown from lab files to be executed against the cluster setup by Prow (using `dind`).
 - Run each script and report status
 
-Once the execution has finished, if the final status is `ok`, the status is reported back to the GitHub PR so that it can be reviewed by mantainers of the repo.
+Once the execution has finished, if the final status is `ok`, the status is reported back to the GitHub PR so that it can be reviewed by maintainers of the repo.
 
 ## Job status
 

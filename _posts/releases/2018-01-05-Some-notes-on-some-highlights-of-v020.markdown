@@ -7,7 +7,7 @@ pub-date: January 05
 pub-year: 2018
 category: news
 comments: true
-tags: [release notes, hilights]
+tags: [release notes, highlights]
 ---
 
 The very first KubeVirt release of KubeVirt in the new year
@@ -20,7 +20,7 @@ notable highlights which were brewing over the last few weeks.
 
 Previously the VirtualMachine API was pretty much aligned, or a 1:1
 mapping, to libvirt’s domxml. With this change however, we took a step
-back and redesigned the API to be more Kubernet-ish than libvirt-ish.
+back and redesigned the API to be more Kubernetes-ish than libvirt-ish.
 
 Some changes, like the extraction of source volumes, will actually help
 us to implement other patterns - like VirtualMachinePresets.
@@ -41,7 +41,7 @@ the validation of the CRD based on a json scheme.
 # Redesign of VNC/Console access
 
 The afore mentioned custom API server contained subresources to permit
-inbound access to the graphical and serial consoel of VMs. But this does
+inbound access to the graphical and serial console of VMs. But this does
 not work with CRDs and thus we are now using a different approach to
 provide access to those.
 

@@ -27,7 +27,7 @@ In this blog post, I'd like to focus on the first method(i.e by deploying a HCO 
 
 We can use HCO both on `minikube` and also on `OpenShift 4`. We will be using OpenShift 4 for HCO in this post.
 
-**Note**: All the commands for installing HCO on minikube will remain the same as documented below, please follow the link [Install_HCO_minikube]({% link pages/quickstart_minikube.md  %}) install minikube by adjusting the memory to your requirement(atleast 4GiB of RAM is recommended).
+**Note**: All the commands for installing HCO on minikube will remain the same as documented below, please follow the link [Install_HCO_minikube]({% link pages/quickstart_minikube.md  %}) install minikube by adjusting the memory to your requirement (at least 4GiB of RAM is recommended).
 
 ## Deploying HCO on OpenShift 4 Cluster.
 

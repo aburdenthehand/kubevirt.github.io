@@ -48,7 +48,7 @@ With the following recipe we will end up with a nginx server running on a virtua
 
 We are going to use [kind](https://kind.sigs.k8s.io) provider as an ephemeral Kubernetes cluster.
 
-Prerequirements:
+Prerequisites:
 - First install kind on your machine following its [installation guide](https://kind.sigs.k8s.io/docs/user/quick-start/#installation).
 - To use kind, you will also need to [install docker](https://docs.docker.com/install/).
 
@@ -96,7 +96,7 @@ Now we have a Kubernetes cluster with all the pieces to start the Demo.
 #### Setting Address Pool to be used by the LoadBalancer
 
 In order to complete the Layer 2 mode configuration, we need to set a range of IP addresses for the LoadBalancer to use.
-On Linux we can use the docker kind network (macOS and Windows users see [External IPs Prerequirement](#external-ips-on-macos-and-windows)), so by using this command:
+On Linux we can use the docker kind network (macOS and Windows users see [External IPs Prerequisite](#external-ips-on-macos-and-windows)), so by using this command:
 
 ```bash
 docker network inspect -f '{{.IPAM.Config}}' kind

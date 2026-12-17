@@ -41,7 +41,7 @@ Pre-built containers are published on Docker Hub and can be viewed at:
 - Created separate manifests for developer, test, and release
   deployments
 
-- Moved komponents to kube-system namespace
+- Moved components to kube-system namespace
 
 - Improved and unified flag parsing
 

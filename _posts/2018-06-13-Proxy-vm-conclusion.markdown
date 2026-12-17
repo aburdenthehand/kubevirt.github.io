@@ -65,12 +65,12 @@ Cons:
 - The traffic is passed to user space
 - Only support ingress TCP connection
 
-### Iptables with a trasperent-proxy
+### Iptables with a transparent-proxy
 
 Pros:
 
 - other process can change the nat table (this solution works on the mangle table)
-- better preformance comparing to nat-proxy
+- better performance comparing to nat-proxy
 - Works with any sidecar solution
 
 Cons:

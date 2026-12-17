@@ -10,7 +10,7 @@ tags: [api, rbac, roles]
 comments: true
 ---
 
-Access to KubeVirt resources are controlled entirely by Kubernete's Resource
+Access to KubeVirt resources are controlled entirely by Kubernetes' Resource
 Based Access Control (RBAC) system. This system allows KubeVirt to tie directly
 into the existing authentication and authorization mechanisms Kubernetes
 already provides to its core api objects.
