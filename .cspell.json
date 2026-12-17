@@ -6,10 +6,15 @@
     {
       "name": "kubevirt",
       "path": "https://raw.githubusercontent.com/kubevirt/project-infra/main/images/cspell/kubevirt-words.txt"
+    },
+    {
+      "name": "website",
+      "path": "./.cspell-words.txt"
     }
   ],
   "dictionaries": [
-    "kubevirt"
+    "kubevirt",
+    "website"
   ],
   "ignorePaths": [
     ".git/**",
@@ -48,6 +53,10 @@
     {
       "name": "words-with-digits",
       "pattern": "/\\b\\w*\\d\\w*\\b/g"
+    },
+    {
+      "name": "bold-initials",
+      "pattern": "/\\*\\*\\p{L}\\*\\*\\p{L}+/gu"
     }
   ],
   "ignoreRegExpList": [
@@ -57,6 +66,7 @@
     "ignored-html-elements",
     "html-tags",
     "liquid",
-    "words-with-digits"
+    "words-with-digits",
+    "bold-initials"
   ]
 }

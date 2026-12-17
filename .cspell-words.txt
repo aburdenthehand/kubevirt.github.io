@@ -1,0 +1,93 @@
+# Website-specific words for cspell, one word per line.
+# Shared KubeVirt terms belong in images/cspell/kubevirt-words.txt in
+# kubevirt/project-infra. Matching is case-insensitive and possessive
+# forms ('s) are accepted automatically.
+
+# Blog authors, contributors and handles
+Ajay
+alukiano
+bednar
+bkorren
+booxter
+copejon
+ellorent
+fabiand
+Fossemò
+fromani
+fromanirh
+gbenhaim
+Horáček
+humblec
+Itamar
+jcpowermac
+jeffvance
+jhernand
+karimb
+karmab
+Kinred
+Lavi
+lbednar
+Loodse
+Luboslav
+Ľuboslav
+lukas
+Maglana
+markd
+masayag
+Matouschek
+michalskrivanek
+Mihail
+mlibra
+mlsorensen
+mmazur
+Montazery
+mpolednik
+Myjavec
+Nothnagel
+Orsburn
+Oukhanov
+Pivarc
+Pivarč
+pkliczewski
+pkotas
+relaxdiego
+rwsu
+Sauder
+Scheele
+Seba
+slintes
+Sluiter
+tavni
+tiraboschi
+tripledes
+Woeste
+xsgordon
+yanirq
+Yarwood
+yuvalif
+
+# Organisations, projects and services
+bsky
+Googleform
+Kubetron
+Quarkslab
+sessionize
+
+# Blog post example names and identifiers
+autodeployer
+autolatest
+glustercloning
+listvms
+mykubevirtrunner
+mynatproxy
+myvms
+nocontainer
+promui
+pswp
+
+# Fictional names and intentional spellings
+Amodea
+looong
+Veliform
+Virtnetes
+Virtrinity

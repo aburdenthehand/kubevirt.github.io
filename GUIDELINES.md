@@ -12,7 +12,7 @@ Please use the following as general guidelines on any kind of contents generated
   - It will avoid commits to `source` and `main` branch
   - It will spell check articles before commit can be performed
   - Adjust some formatting in markdown like tables, spaces before and after headings, etc (via prettifier)
-- For each spellcheck failure that is not a mistake, add the word to the shared dictionary `kubevirt/project-infra/images/cspell/kubevirt-words.txt`. Spell checking is configured in `.cspell.json`.
+- For each spellcheck failure that is not a mistake, add the word to the shared dictionary `kubevirt/project-infra/images/cspell/kubevirt-words.txt`, or to `.cspell-words.txt` if it is specific to the website. Spell checking is configured in `.cspell.json`.
 
 ### Content
 

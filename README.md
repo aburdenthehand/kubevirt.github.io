@@ -149,7 +149,7 @@ make check_links
 make check_spelling
 ```
 
-If you discover a flagged spelling error that you believe is not a mistake, feel free to add the offending word to the shared dictionary file located at GitHub repo `kubevirt/project-infra/images/cspell/kubevirt-words.txt`. Add one word per line in the relevant section; matching is case-insensitive and possessive forms are accepted automatically. Spell checking settings for this repository are in `.cspell.json`.
+If you discover a flagged spelling error that you believe is not a mistake, add the offending word to the shared dictionary file located at GitHub repo `kubevirt/project-infra/images/cspell/kubevirt-words.txt` if it is a KubeVirt or technical term, or to `.cspell-words.txt` in this repository if it is specific to the website (for example author names and handles). Add one word per line in the relevant section; matching is case-insensitive and possessive forms are accepted automatically. Spell checking settings for this repository are in `.cspell.json`.
 
 5) Lint Markdown
 ```bash
@@ -230,7 +230,7 @@ Targets:
 * `build_img`: Use this target to build an image packed with Jekyll, casperjs, cspell and HTMLProofer.
 * `check_links`: HTMLProofer is used to check any links to external websites as well as any cross-page links. Casperjs is used to dissect user-guide urls containing markdown selectors and ensure they exist.
 * `check_lint`: uses markdownlint to check for markdown linting. Can be configured via the .markdownlint.yaml and .markdownlintignore configuration files.
-* `check_spelling`: cspell is used to check spelling, configured by `.cspell.json`. Feel free to update the dictionary file as needed (kubevirt/project-infra/images/cspell/kubevirt-words.txt).
+* `check_spelling`: cspell is used to check spelling, configured by `.cspell.json`. Feel free to update the dictionary files as needed (kubevirt/project-infra/images/cspell/kubevirt-words.txt or `.cspell-words.txt`).
 * `status`: Basically `${BUILD_ENGINE} ps` for an easy way to see what's running.
 * `stop`: Stop container and app
 
