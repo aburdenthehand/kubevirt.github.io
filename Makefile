@@ -169,7 +169,7 @@ check_spelling: | envvar stop
 	@echo "${GREEN}Makefile: Check spelling on site content${RESET}"
 	@echo "Dictionary file: https://raw.githubusercontent.com/kubevirt/project-infra/main/images/cspell/kubevirt-words.txt"
 	@echo "Be sure to add new words upstream: kubevirt/project-infra/main/images/cspell/kubevirt-words.txt"
-	${VERBOSE}${CONTAINER_ENGINE} run -it --rm --name cspell -v ${PWD}:/srv:ro${SELINUX_ENABLED} --workdir=/srv ${IMGTAG} /bin/bash -c 'cspell --no-progress -c .cspell.json "**/*.{md,html}"'
+	${VERBOSE}${CONTAINER_ENGINE} run -it --rm --name cspell -v ${PWD}:/srv:ro${SELINUX_ENABLED} --workdir=/srv ${IMGTAG} /bin/bash -c 'cspell --no-progress -c .cspell.json "**/*.{md,markdown,html}"'
 
 
 ## Run site.  App available @ http://0.0.0.0:4000
