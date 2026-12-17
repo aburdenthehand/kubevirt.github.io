@@ -22,8 +22,6 @@ tags: [picture gallery, photos]
             </h2>
             <div class="posts-date">{{ post.pub-date }}, {{ post.pub-year }}</div>
                 {% if post.galleria %}
-
-                    <script src="//code.jquery.com/jquery.min.js"></script>
                     <script>
                         $.getJSON('/assets/galleria/{{ post.galleria }}', function(data) {
                             var up = document.getElementById('{{ post.url }}');
