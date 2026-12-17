@@ -167,37 +167,9 @@ check_lint: | envvar stop
 ## Check spelling on content
 check_spelling: | envvar stop
 	@echo "${GREEN}Makefile: Check spelling on site content${RESET}"
-	${VERBOSE}if [ ! -e "./yaspeller.json" ]; then \
-		echo "${WHITE}Downloading Dictionary file: https://raw.githubusercontent.com/kubevirt/project-infra/main/images/yaspeller/.yaspeller.json${RESET}"; \
-		if ! `curl -fs https://raw.githubusercontent.com/kubevirt/project-infra/main/images/yaspeller/.yaspeller.json -o yaspeller.json`; then \
-			echo "${RED}ERROR: Unable to curl yaspeller dictionary file${RESET}"; \
-			exit 2; \
-		else \
-			echo "${WHITE}yaspeller updated ${RESET}"; \
-			echo; \
-			REMOTE=1; \
-		fi; \
-	else \
-		echo "YASPELLER file: ./yaspeller.json"; \
-		echo "Be sure to add changes to upstream: kubevirt/project-infra/main/images/yaspeller/.yaspeller.json"; \
-		echo; \
-	fi; \
-	export IFS=$$'\n'; \
-	if `cat ./yaspeller.json 2>&1 | jq > /dev/null 2>&1`; then \
-		for i in `${CONTAINER_ENGINE} run -it --rm --name yaspeller -v ${PWD}:/srv:ro${SELINUX_ENABLED} -v /dev/null:/srv/Gemfile.lock -v ./yaspeller.json:/srv/yaspeller.json:ro${SELINUX_ENABLED} ${IMGTAG} /bin/bash -c 'echo; yaspeller -c /srv/yaspeller.json --only-errors --ignore-tags iframe,img,code,kbd,object,samp,script,style,var /srv'`; do \
-			if [[ "$${i}" =~ "✗" ]]; then \
-				RETVAL=2; \
-			fi; \
-		echo "$${i}" | sed -e 's/\/srv\//\.\//g'; \
-		done; \
-	else \
-		echo "${RED}ERROR: yaspeller dictionary file does not exist or is invalid json${RESET}"; \
-		RETVAL=1; \
-	fi; \
-	if [ "$${REMOTE}" ]; then \
-		rm -rf yaspeller.json > /dev/null 2>&1; \
-	fi; \
-	if [ "$${RETVAL}" ]; then exit 2; else echo "Complete!"; fi
+	@echo "Dictionary file: https://raw.githubusercontent.com/kubevirt/project-infra/main/images/cspell/kubevirt-words.txt"
+	@echo "Be sure to add new words upstream: kubevirt/project-infra/main/images/cspell/kubevirt-words.txt"
+	${VERBOSE}${CONTAINER_ENGINE} run -it --rm --name cspell -v ${PWD}:/srv:ro${SELINUX_ENABLED} --workdir=/srv ${IMGTAG} /bin/bash -c 'cspell --no-progress -c .cspell.json "**/*.{md,html}"'
 
 
 ## Run site.  App available @ http://0.0.0.0:4000

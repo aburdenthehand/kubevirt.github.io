@@ -351,7 +351,7 @@ over the br0 at nodes.
 
 The following picture illustrates the cluster:
 
-<!-- yaspeller ignore:start -->
+<!-- cspell:disable -->
 
 {% svg /assets/images/kubevirt-linux-bridge-vm-to-vm.svg %}
 
@@ -404,7 +404,7 @@ nd_eth1_vma [label = "eth1"];
 }
 -->
 
-<!-- yaspeller ignore:end -->
+<!-- cspell:enable -->
 
 First step is to install the `virtctl` command line tool to play with virtual machines:
 
