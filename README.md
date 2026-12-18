@@ -145,6 +145,9 @@ make check_links
 ```
 
 4) Test spelling
+
+If your local image predates the switch to `cspell`, run `make build_img` once before checking spelling.
+
 ```bash
 make check_spelling
 ```
